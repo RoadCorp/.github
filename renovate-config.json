@@ -1,0 +1,110 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "RoadCorp shared Renovate preset for TypeScript, Next.js, Payload CMS 4, Effect, and Biome repos",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":preserveSemverRanges",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "Asia/Yerevan",
+  "schedule": [
+    "before 8am on monday"
+  ],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 4,
+  "prHourlyLimit": 4,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": "0 days",
+    "schedule": [
+      "at any time"
+    ],
+    "labels": [
+      "security"
+    ]
+  },
+  "packageRules": [
+    {
+      "groupName": "Next.js & React",
+      "matchPackageNames": [
+        "next",
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom",
+        "/^@next\\//"
+      ]
+    },
+    {
+      "groupName": "Payload CMS",
+      "matchPackageNames": [
+        "payload",
+        "/^@payloadcms\\//"
+      ],
+      "allowedVersions": "!/-(canary|internal)/"
+    },
+    {
+      "groupName": "Effect",
+      "matchPackageNames": [
+        "effect",
+        "/^@effect\\//"
+      ]
+    },
+    {
+      "groupName": "Biome & Ultracite",
+      "matchPackageNames": [
+        "@biomejs/biome",
+        "ultracite"
+      ]
+    },
+    {
+      "groupName": "Tailwind CSS",
+      "matchPackageNames": [
+        "tailwindcss",
+        "tailwind-merge",
+        "tw-animate-css",
+        "class-variance-authority",
+        "clsx",
+        "/^@tailwindcss\\//"
+      ]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": [
+        "github-actions"
+      ]
+    },
+    {
+      "groupName": "Minor & patch dependencies",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "excludePackageNames": [
+        "next",
+        "react",
+        "react-dom",
+        "payload",
+        "effect",
+        "@biomejs/biome",
+        "ultracite",
+        "tailwindcss",
+        "/^@payloadcms\\//",
+        "/^@effect\\//",
+        "/^@next\\//",
+        "/^@tailwindcss\\//"
+      ]
+    },
+    {
+      "description": "Overrides are floors for packages that other packages depend on. Security updates open right away, routine ones wait for approval on the dashboard, and neither writes a version from another major.",
+      "matchDepTypes": [
+        "pnpm-workspace.overrides"
+      ],
+      "groupName": "pnpm overrides",
+      "rangeStrategy": "bump",
+      "dependencyDashboardApproval": true,
+      "allowedVersions": "<{{add major 1}}"
+    }
+  ]
+}
